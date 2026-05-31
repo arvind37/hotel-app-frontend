@@ -1,0 +1,80 @@
+.admin-layout {
+  display: flex; min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 240px; min-height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction: column;
+  position: fixed; left: 0; top: 0; bottom: 0;
+  z-index: 50;
+  padding: 24px 0;
+}
+
+.sidebar-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--navy-light);
+}
+.sidebar-brand > span { font-size: 24px; }
+.sidebar-title { color: var(--white); font-family: var(--font-display); font-size: 16px; }
+.sidebar-role { color: var(--gold); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+.sidebar-nav {
+  flex: 1;
+  display: flex; flex-direction: column;
+  padding: 16px 12px; gap: 4px;
+}
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  color: var(--gray-mid);
+  border-radius: var(--radius);
+  font-size: 14px;
+  transition: var(--transition);
+}
+.sidebar-nav a span { font-size: 16px; }
+.sidebar-nav a:hover { background: var(--navy-light); color: var(--white); }
+.sidebar-nav a.active { background: var(--gold); color: var(--navy); font-weight: 600; }
+
+.sidebar-logout {
+  margin: 0 12px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  color: var(--gray-mid);
+  border-radius: var(--radius);
+  font-size: 14px;
+  background: none;
+  transition: var(--transition);
+  text-align: left;
+}
+.sidebar-logout:hover { background: rgba(192,57,43,0.2); color: #e74c3c; }
+
+.admin-main {
+  flex: 1;
+  margin-left: 240px;
+  background: var(--gray-light);
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.admin-page-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar { width: 100%; min-height: auto; position: relative; }
+  .admin-main { margin-left: 0; padding: 16px; }
+  .admin-layout { flex-direction: column; }
+}
